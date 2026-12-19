@@ -1,0 +1,130 @@
+﻿<Window x:Class="SportChallenges.Views.MyChallengesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Мои челленджи"
+        Height="700"
+        Width="1000"
+        MinHeight="600"
+        MinWidth="800"
+        WindowStartupLocation="CenterScreen"
+        Background="#F3F5F9">
+
+    <Grid Margin="35">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,25">
+            <TextBlock Text="Мои челленджи"
+                       FontSize="28"
+                       FontWeight="Bold"
+                       Foreground="#17243A"/>
+
+            <TextBlock Text="Здесь отображаются испытания, в которых вы участвуете"
+                       FontSize="14"
+                       Foreground="#778397"
+                       Margin="0,8,0,0"/>
+        </StackPanel>
+
+        <Grid Grid.Row="1" Margin="0,0,0,20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Text="Активные испытания"
+                       FontSize="20"
+                       FontWeight="SemiBold"
+                       Foreground="#17243A"
+                       VerticalAlignment="Center"/>
+
+            <Button Grid.Column="1"
+                    Content="Обновить"
+                    Padding="18,9"
+                    Background="#20A77D"
+                    Foreground="White"
+                    BorderThickness="0"
+                    Cursor="Hand"
+                    Click="RefreshButton_Click"/>
+        </Grid>
+
+        <Grid Grid.Row="2">
+
+            <TextBlock x:Name="EmptyMessage"
+                       Text="Вы пока не участвуете ни в одном челлендже.&#10;Перейдите в каталог и выберите испытание!"
+                       FontSize="17"
+                       Foreground="#778397"
+                       TextAlignment="Center"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       Visibility="Collapsed"/>
+
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ItemsControl x:Name="ParticipationList">
+
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="White"
+            CornerRadius="14"
+            Padding="22"
+            Margin="0,0,0,15">
+
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Challenge.Category.Name}"
+                       Foreground="#20A77D"
+                       FontWeight="Bold"
+                       FontSize="12"/>
+
+                                    <TextBlock Text="{Binding Challenge.Title}"
+                       FontSize="20"
+                       FontWeight="Bold"
+                       Foreground="#17243A"
+                       Margin="0,8,0,6"/>
+
+                                    <TextBlock Text="{Binding Challenge.Description}"
+                       FontSize="14"
+                       Foreground="#778397"
+                       TextWrapping="Wrap"
+                       Margin="0,0,0,12"/>
+
+                                    <TextBlock Text="{Binding CurrentProgress, StringFormat=Выполнено: {0}}"
+                       FontWeight="SemiBold"
+                       Foreground="#17243A"/>
+
+                                    <TextBlock Text="{Binding Challenge.GoalValue, StringFormat=Цель: {0}}"
+                       Foreground="#778397"
+                       Margin="0,5,0,10"/>
+
+                                    <ProgressBar Value="{Binding ProgressPercent}"
+                         Maximum="100"
+                         Height="12"
+                         Foreground="#20A77D"
+                         Background="#E5EAF0"/>
+
+                                    <TextBlock Text="{Binding ProgressPercent, StringFormat={}{0:F1}%}"
+                       Foreground="#20A77D"
+                       FontWeight="Bold"
+                       Margin="0,6,0,10"/>
+
+                                    <Button Content="Добавить результат"
+                    Height="40"
+                    Width="200"
+                    HorizontalAlignment="Left"
+                    Background="#20A77D"
+                    Foreground="White"
+                    FontWeight="Bold"
+                    BorderThickness="0"
+                    Cursor="Hand"
+                    Click="AddProgressButton_Click"/>
+
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Window>

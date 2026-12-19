@@ -1,0 +1,58 @@
+﻿<Window x:Class="SportChallenges.Views.AddProgressWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Добавить результат"
+        Height="390"
+        Width="420"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        Background="#F3F5F9">
+
+    <Border Background="White"
+            CornerRadius="15"
+            Margin="15"
+            Padding="15">
+
+        <StackPanel VerticalAlignment="Center">
+
+            <TextBlock Text="Запись результата"
+                       FontSize="23"
+                       FontWeight="Bold"
+                       Foreground="#17243A"
+                       Margin="0,0,0,15"/>
+
+            <TextBlock x:Name="ChallengeTitle"
+                       FontSize="15"
+                       Foreground="#20A77D"
+                       FontWeight="SemiBold"
+                       TextWrapping="Wrap"
+                       Margin="0,0,0,20"/>
+
+            <TextBlock Text="Количество выполненной работы"/>
+
+            <TextBox x:Name="ValueBox"
+                     Height="42"
+                     FontSize="18"
+                     Padding="10"
+                     Margin="0,8,0,15"/>
+
+            <TextBlock Text="Комментарий (необязательно)"/>
+
+            <TextBox x:Name="NoteBox"
+                     Height="65"
+                     Padding="8"
+                     TextWrapping="Wrap"
+                     AcceptsReturn="True"
+                     Margin="0,8,0,20"/>
+
+            <Button Content="Сохранить результат"
+                    Height="42"
+                    Background="#20A77D"
+                    Foreground="White"
+                    FontWeight="Bold"
+                    BorderThickness="0"
+                    Click="SaveButton_Click"/>
+
+        </StackPanel>
+    </Border>
+</Window>

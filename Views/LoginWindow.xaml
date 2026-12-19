@@ -1,0 +1,71 @@
+﻿<Window x:Class="SportChallenges.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Вход — Спортивные челленджи"
+        Height="500"
+        Width="420"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        Background="#F3F5F9">
+
+    <Border Background="White"
+            CornerRadius="16"
+            Margin="20"
+            Padding="25">
+
+        <StackPanel VerticalAlignment="Center">
+
+            <TextBlock Text="SPORT"
+                       FontSize="30"
+                       FontWeight="Bold"
+                       Foreground="#17243A"
+                       HorizontalAlignment="Center"/>
+
+            <TextBlock Text="CHALLENGES"
+                       FontSize="14"
+                       FontWeight="Bold"
+                       Foreground="#20A77D"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,25"/>
+
+            <TextBlock Text="Вход в аккаунт"
+                       FontSize="23"
+                       FontWeight="Bold"
+                       Foreground="#17243A"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,25"/>
+
+            <TextBlock Text="Логин"/>
+            <TextBox x:Name="UsernameBox"
+                     Height="38"
+                     FontSize="15"
+                     Padding="8"
+                     Margin="0,5,0,15"/>
+
+            <TextBlock Text="Пароль"/>
+            <PasswordBox x:Name="PasswordBox"
+                         Height="38"
+                         FontSize="15"
+                         Padding="8"
+                         Margin="0,5,0,20"/>
+
+            <Button Content="Войти"
+                    Height="42"
+                    Background="#20A77D"
+                    Foreground="White"
+                    FontSize="15"
+                    FontWeight="Bold"
+                    BorderThickness="0"
+                    Click="LoginButton_Click"/>
+
+            <Button Content="Создать аккаунт"
+                    Height="40"
+                    Margin="0,10,0,0"
+                    Background="Transparent"
+                    Foreground="#20A77D"
+                    BorderThickness="0"
+                    Click="RegisterButton_Click"/>
+
+        </StackPanel>
+    </Border>
+</Window>
