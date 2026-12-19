@@ -1,0 +1,195 @@
+﻿<Window x:Class="SportChallenges.Views.StatisticsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Статистика"
+        Height="700"
+        Width="1000"
+        MinHeight="600"
+        MinWidth="800"
+        WindowStartupLocation="CenterOwner"
+        Background="#F3F5F9">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="35">
+
+            <TextBlock Text="Моя статистика"
+                       FontSize="28"
+                       FontWeight="Bold"
+                       Foreground="#17243A"/>
+
+            <TextBlock Text="Общие результаты спортивной активности"
+                       FontSize="14"
+                       Foreground="#778397"
+                       Margin="0,8,0,25"/>
+
+            <UniformGrid Columns="2" Rows="2">
+
+                <Border Background="White"
+                        CornerRadius="14"
+                        Padding="22"
+                        Margin="0,0,12,12">
+                    <StackPanel>
+                        <TextBlock Text="Всего челленджей"
+                                   Foreground="#778397"
+                                   FontSize="14"/>
+                        <TextBlock Text="{Binding TotalChallenges}"
+                                   FontSize="32"
+                                   FontWeight="Bold"
+                                   Foreground="#17243A"
+                                   Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="White"
+                        CornerRadius="14"
+                        Padding="22"
+                        Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="Активные челленджи"
+                                   Foreground="#778397"
+                                   FontSize="14"/>
+                        <TextBlock Text="{Binding ActiveChallenges}"
+                                   FontSize="32"
+                                   FontWeight="Bold"
+                                   Foreground="#20A77D"
+                                   Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="White"
+                        CornerRadius="14"
+                        Padding="22"
+                        Margin="0,0,12,12">
+                    <StackPanel>
+                        <TextBlock Text="Завершённые челленджи"
+                                   Foreground="#778397"
+                                   FontSize="14"/>
+                        <TextBlock Text="{Binding CompletedChallenges}"
+                                   FontSize="32"
+                                   FontWeight="Bold"
+                                   Foreground="#3685D6"
+                                   Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="White"
+                        CornerRadius="14"
+                        Padding="22"
+                        Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="Записей о результатах"
+                                   Foreground="#778397"
+                                   FontSize="14"/>
+                        <TextBlock Text="{Binding ProgressRecords}"
+                                   FontSize="32"
+                                   FontWeight="Bold"
+                                   Foreground="#D68A36"
+                                   Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+
+            </UniformGrid>
+
+            <Border Background="White"
+                    CornerRadius="14"
+                    Padding="22"
+                    Margin="0,10,0,15">
+
+                <StackPanel>
+                    <TextBlock Text="Среднее выполнение целей"
+                               FontSize="18"
+                               FontWeight="SemiBold"
+                               Foreground="#17243A"/>
+
+                    <TextBlock Text="{Binding AverageProgressText}"
+                               FontSize="30"
+                               FontWeight="Bold"
+                               Foreground="#20A77D"
+                               Margin="0,10,0,10"/>
+
+                    <ProgressBar Height="14"
+                                 Maximum="100"
+                                 Value="{Binding AverageProgress}"
+                                 Foreground="#20A77D"
+                                 Background="#E5EAF0"/>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="Прогресс по челленджам"
+                       FontSize="20"
+                       FontWeight="SemiBold"
+                       Foreground="#17243A"
+                       Margin="0,15,0,15"/>
+
+            <TextBlock Text="Пока нет данных для отображения."
+                       FontSize="15"
+                       Foreground="#778397"
+                       HorizontalAlignment="Center"
+                       Margin="0,20">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Visibility"
+                                Value="Collapsed"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsEmpty}"
+                                         Value="True">
+                                <Setter Property="Visibility"
+                                        Value="Visible"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+
+            <ItemsControl ItemsSource="{Binding StatisticsList}">
+                <ItemsControl.Style>
+                    <Style TargetType="ItemsControl">
+                        <Setter Property="Visibility"
+                                Value="Visible"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsEmpty}"
+                                         Value="True">
+                                <Setter Property="Visibility"
+                                        Value="Collapsed"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ItemsControl.Style>
+
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="White"
+                                CornerRadius="12"
+                                Padding="18"
+                                Margin="0,0,0,12">
+
+                            <StackPanel>
+                                <TextBlock Text="{Binding Title}"
+                                           FontSize="17"
+                                           FontWeight="Bold"
+                                           Foreground="#17243A"/>
+
+                                <TextBlock Text="{Binding ProgressText}"
+                                           Foreground="#778397"
+                                           Margin="0,7,0,10"/>
+
+                                <ProgressBar Value="{Binding Percent}"
+                                             Maximum="100"
+                                             Height="10"
+                                             Foreground="#20A77D"
+                                             Background="#E5EAF0"/>
+
+                                <TextBlock Text="{Binding PercentText}"
+                                           Foreground="#20A77D"
+                                           FontWeight="Bold"
+                                           Margin="0,6,0,0"/>
+                            </StackPanel>
+
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+        </StackPanel>
+    </ScrollViewer>
+</Window>

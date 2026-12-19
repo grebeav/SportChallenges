@@ -65,10 +65,11 @@
 
                     <Button Content="🏆   Мои челленджи"
                             Style="{StaticResource MenuButton}"
-                            Click="MyChallengesButton_Click"/>          
+                            Command="{Binding MyChallengesCommand}"/>
 
                     <Button Content="📊   Статистика"
-                            Style="{StaticResource MenuButton}"/>
+                            Style="{StaticResource MenuButton}"
+                            Command="{Binding StatisticsCommand}"/>
 
                     <Button Content="👤   Профиль"
                             Style="{StaticResource MenuButton}"/>
@@ -112,10 +113,10 @@
                 </Grid.ColumnDefinitions>
 
                 <TextBlock Text="Доступные испытания"
-                           FontSize="20"
-                           FontWeight="SemiBold"
-                           VerticalAlignment="Center"
-                           Foreground="#17243A"/>
+                        FontSize="20"
+                        FontWeight="SemiBold"
+                        VerticalAlignment="Center"
+                        Foreground="#17243A"/>
 
                 <Button Grid.Column="1"
                         Content="Обновить"
@@ -124,7 +125,7 @@
                         Foreground="White"
                         BorderThickness="0"
                         Cursor="Hand"
-                        Click="RefreshButton_Click"/>
+                        Command="{Binding RefreshCommand}"/>
             </Grid>
 
             <!-- Список челленджей -->
@@ -174,14 +175,16 @@
                                                FontSize="12"/>
 
                                     <Button Content="Участвовать"
-                                        Height="35"
-                                        Margin="0,15,0,0"
-                                        Background="#20A77D"
-                                        Foreground="White"
-                                        FontWeight="SemiBold"
-                                        BorderThickness="0"
-                                        Cursor="Hand"
-                                        Click="JoinChallenge_Click"/>
+                                                Height="35"
+                                                Margin="0,15,0,0"
+                                                Background="#20A77D"
+                                                Foreground="White"
+                                                FontWeight="SemiBold"
+                                                BorderThickness="0"
+                                                Cursor="Hand"
+                                                Command="{Binding DataContext.JoinChallengeCommand,
+                                                            RelativeSource={RelativeSource AncestorType=Window}}"
+                                                CommandParameter="{Binding}"/>
                                 </StackPanel>
 
                             </Border>

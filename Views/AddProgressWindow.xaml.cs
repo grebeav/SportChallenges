@@ -14,98 +14,43 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using SportChallenges.ViewModels;
 
-namespace SportChallenges.Views
+namespace SportChallenges.Views;
+
+public partial class AddProgressWindow : Window
 {
-    public partial class AddProgressWindow : Window
+    private readonly AddProgressViewModel _viewModel;
+
+    public AddProgressWindow(Participation participation)
     {
-        private readonly Participation _participation;
+        InitializeComponent();
 
-        public AddProgressWindow(Participation participation)
-        {
-            InitializeComponent();
+        _viewModel = new AddProgressViewModel(participation);
 
-            _participation = participation;
+        DataContext = _viewModel;
 
-            ChallengeTitle.Text =
-                participation.Challenge?.Title ?? "Спортивный челлендж";
-        }
+        _viewModel.NotificationRequested += OnNotificationRequested;
+        _viewModel.SaveSucceeded += OnSaveSucceeded;
+    }
 
-        private void SaveButton_Click(object sender, RoutedEventArgs e)
-        {
-            string input = ValueBox.Text.Trim().Replace(',', '.');
+    private void OnNotificationRequested(
+        string message,
+        string title,
+        bool success)
+    {
+        MessageBox.Show(
+            message,
+            title,
+            MessageBoxButton.OK,
+            success
+                ? MessageBoxImage.Information
+                : MessageBoxImage.Warning);
+    }
 
-            if (!double.TryParse(
-                    input,
-                    NumberStyles.Float,
-                    CultureInfo.InvariantCulture,
-                    out double value) ||
-                !double.IsFinite(value) ||
-                value <= 0)
-            {
-                MessageBox.Show(
-                    "Введите корректное положительное число.",
-                    "Ошибка",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Warning
-                );
-
-                return;
-            }
-
-            using var db = new AppDbContext();
-
-            var participation = db.Participations
-                .FirstOrDefault(p => p.Id == _participation.Id);
-
-            if (participation == null)
-            {
-                MessageBox.Show("Участие не найдено.");
-                return;
-            }
-
-            var progress = new Progress
-            {
-                ParticipationId = participation.Id,
-                Value = value,
-                RecordedAt = DateTime.Now,
-                Note = NoteBox.Text.Trim()
-            };
-
-            db.ProgressRecords.Add(progress);
-
-            // Проверяем, достигнута ли цель.
-            var challenge = db.Challenges
-                .FirstOrDefault(c => c.Id == participation.ChallengeId);
-
-            if (challenge == null)
-            {
-                MessageBox.Show("Челлендж не найден.");
-                return;
-            }
-
-            double totalProgress = db.ProgressRecords
-                .Where(p => p.ParticipationId == participation.Id)
-                .Sum(p => (double?)p.Value) ?? 0;
-
-            totalProgress += value;
-
-            if (totalProgress >= challenge.GoalValue)
-            {
-                participation.Status = "Завершён";
-            }
-
-            db.SaveChanges();
-
-            MessageBox.Show(
-                "Результат успешно сохранён!",
-                "Успешно",
-                MessageBoxButton.OK,
-                MessageBoxImage.Information
-            );
-
-            DialogResult = true;
-            Close();
-        }
+    private void OnSaveSucceeded()
+    {
+        DialogResult = true;
+        Close();
     }
 }

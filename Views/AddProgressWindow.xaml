@@ -21,7 +21,7 @@
                        Foreground="#17243A"
                        Margin="0,0,0,15"/>
 
-            <TextBlock x:Name="ChallengeTitle"
+            <TextBlock Text="{Binding ChallengeTitle}"
                        FontSize="15"
                        Foreground="#20A77D"
                        FontWeight="SemiBold"
@@ -30,7 +30,7 @@
 
             <TextBlock Text="Количество выполненной работы"/>
 
-            <TextBox x:Name="ValueBox"
+            <TextBox Text="{Binding Value, UpdateSourceTrigger=PropertyChanged}"
                      Height="42"
                      FontSize="18"
                      Padding="10"
@@ -38,7 +38,7 @@
 
             <TextBlock Text="Комментарий (необязательно)"/>
 
-            <TextBox x:Name="NoteBox"
+            <TextBox Text="{Binding Note, UpdateSourceTrigger=PropertyChanged}"
                      Height="65"
                      Padding="8"
                      TextWrapping="Wrap"
@@ -51,7 +51,7 @@
                     Foreground="White"
                     FontWeight="Bold"
                     BorderThickness="0"
-                    Click="SaveButton_Click"/>
+                    Command="{Binding SaveCommand}"/>
 
         </StackPanel>
     </Border>

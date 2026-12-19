@@ -47,77 +47,101 @@
                     Foreground="White"
                     BorderThickness="0"
                     Cursor="Hand"
-                    Click="RefreshButton_Click"/>
+                    Command="{Binding RefreshCommand}"/>
         </Grid>
 
         <Grid Grid.Row="2">
 
-            <TextBlock x:Name="EmptyMessage"
-                       Text="Вы пока не участвуете ни в одном челлендже.&#10;Перейдите в каталог и выберите испытание!"
+            <TextBlock Text="Вы пока не участвуете ни в одном челлендже.&#10;Перейдите в каталог и выберите испытание!"
                        FontSize="17"
                        Foreground="#778397"
                        TextAlignment="Center"
                        HorizontalAlignment="Center"
-                       VerticalAlignment="Center"
-                       Visibility="Collapsed"/>
+                       VerticalAlignment="Center">
+
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Visibility" Value="Visible"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsEmpty}" Value="False">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
 
             <ScrollViewer VerticalScrollBarVisibility="Auto">
-                <ItemsControl x:Name="ParticipationList">
+                <ScrollViewer.Style>
+                    <Style TargetType="ScrollViewer">
+                        <Setter Property="Visibility" Value="Visible"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsEmpty}" Value="True">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ScrollViewer.Style>
+
+                <ItemsControl ItemsSource="{Binding Participations}">
 
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
                             <Border Background="White"
-            CornerRadius="14"
-            Padding="22"
-            Margin="0,0,0,15">
+                                    CornerRadius="14"
+                                    Padding="22"
+                                    Margin="0,0,0,15">
 
                                 <StackPanel>
+
                                     <TextBlock Text="{Binding Challenge.Category.Name}"
-                       Foreground="#20A77D"
-                       FontWeight="Bold"
-                       FontSize="12"/>
+                                               Foreground="#20A77D"
+                                               FontWeight="Bold"
+                                               FontSize="12"/>
 
                                     <TextBlock Text="{Binding Challenge.Title}"
-                       FontSize="20"
-                       FontWeight="Bold"
-                       Foreground="#17243A"
-                       Margin="0,8,0,6"/>
+                                               FontSize="20"
+                                               FontWeight="Bold"
+                                               Foreground="#17243A"
+                                               Margin="0,8,0,6"/>
 
                                     <TextBlock Text="{Binding Challenge.Description}"
-                       FontSize="14"
-                       Foreground="#778397"
-                       TextWrapping="Wrap"
-                       Margin="0,0,0,12"/>
+                                               FontSize="14"
+                                               Foreground="#778397"
+                                               TextWrapping="Wrap"
+                                               Margin="0,0,0,12"/>
 
                                     <TextBlock Text="{Binding CurrentProgress, StringFormat=Выполнено: {0}}"
-                       FontWeight="SemiBold"
-                       Foreground="#17243A"/>
+                                               FontWeight="SemiBold"
+                                               Foreground="#17243A"/>
 
                                     <TextBlock Text="{Binding Challenge.GoalValue, StringFormat=Цель: {0}}"
-                       Foreground="#778397"
-                       Margin="0,5,0,10"/>
+                                               Foreground="#778397"
+                                               Margin="0,5,0,10"/>
 
                                     <ProgressBar Value="{Binding ProgressPercent}"
-                         Maximum="100"
-                         Height="12"
-                         Foreground="#20A77D"
-                         Background="#E5EAF0"/>
+                                                 Maximum="100"
+                                                 Height="12"
+                                                 Foreground="#20A77D"
+                                                 Background="#E5EAF0"/>
 
                                     <TextBlock Text="{Binding ProgressPercent, StringFormat={}{0:F1}%}"
-                       Foreground="#20A77D"
-                       FontWeight="Bold"
-                       Margin="0,6,0,10"/>
+                                               Foreground="#20A77D"
+                                               FontWeight="Bold"
+                                               Margin="0,6,0,10"/>
 
                                     <Button Content="Добавить результат"
-                    Height="40"
-                    Width="200"
-                    HorizontalAlignment="Left"
-                    Background="#20A77D"
-                    Foreground="White"
-                    FontWeight="Bold"
-                    BorderThickness="0"
-                    Cursor="Hand"
-                    Click="AddProgressButton_Click"/>
+                                            Height="40"
+                                            Width="200"
+                                            HorizontalAlignment="Left"
+                                            Background="#20A77D"
+                                            Foreground="White"
+                                            FontWeight="Bold"
+                                            BorderThickness="0"
+                                            Cursor="Hand"
+                                            Command="{Binding DataContext.AddProgressCommand,
+                                                RelativeSource={RelativeSource AncestorType=Window}}"
+                                            CommandParameter="{Binding}"/>
 
                                 </StackPanel>
                             </Border>

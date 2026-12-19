@@ -10,8 +10,8 @@
 
     <Border Background="White"
             CornerRadius="16"
-            Margin="25"
-            Padding="25">
+            Margin="20"
+            Padding="20">
 
         <StackPanel VerticalAlignment="Center">
 
@@ -22,36 +22,47 @@
                        Margin="0,0,0,25"/>
 
             <TextBlock Text="Логин"/>
-            <TextBox x:Name="UsernameBox"
+
+            <TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}"
                      Height="36"
                      Margin="0,5,0,12"
                      Padding="8"/>
 
             <TextBlock Text="Электронная почта"/>
-            <TextBox x:Name="EmailBox"
+
+            <TextBox Text="{Binding Email, UpdateSourceTrigger=PropertyChanged}"
                      Height="36"
                      Margin="0,5,0,12"
                      Padding="8"/>
 
             <TextBlock Text="Пароль"/>
+
             <PasswordBox x:Name="PasswordBox"
+                         PasswordChanged="PasswordBox_PasswordChanged"
                          Height="36"
                          Margin="0,5,0,12"
                          Padding="8"/>
 
             <TextBlock Text="Повторите пароль"/>
+
             <PasswordBox x:Name="ConfirmPasswordBox"
+                         PasswordChanged="ConfirmPasswordBox_PasswordChanged"
                          Height="36"
-                         Margin="0,5,0,20"
+                         Margin="0,5,0,10"
                          Padding="8"/>
 
+            <TextBlock Text="{Binding ErrorMessage}"
+                       Foreground="Red"
+                       TextWrapping="Wrap"
+                       Margin="0,0,0,10"/>
+
             <Button Content="Зарегистрироваться"
+                    Command="{Binding RegisterCommand}"
                     Height="42"
                     Background="#20A77D"
                     Foreground="White"
                     FontWeight="Bold"
-                    BorderThickness="0"
-                    Click="RegisterButton_Click"/>
+                    BorderThickness="0"/>
 
         </StackPanel>
     </Border>

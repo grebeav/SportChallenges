@@ -12,40 +12,59 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using SportChallenges.Services;
+using SportChallenges.ViewModels;
 
 namespace SportChallenges.Views;
 
 public partial class RegisterWindow : Window
 {
-    private readonly AuthService _authService = new();
+    private readonly RegisterViewModel _viewModel;
 
     public RegisterWindow()
     {
         InitializeComponent();
+
+        _viewModel = new RegisterViewModel();
+
+        DataContext = _viewModel;
+
+        _viewModel.RegistrationCompleted += OnRegistrationCompleted;
     }
 
-    private void RegisterButton_Click(object sender, RoutedEventArgs e)
+    private void PasswordBox_PasswordChanged(
+        object sender,
+        RoutedEventArgs e)
     {
-        if (PasswordBox.Password != ConfirmPasswordBox.Password)
+        if (sender is PasswordBox passwordBox)
         {
-            MessageBox.Show("Пароли не совпадают.");
-            return;
+            _viewModel.Password = passwordBox.Password;
         }
+    }
 
-        var result = _authService.Register(
-            UsernameBox.Text,
-            EmailBox.Text,
-            PasswordBox.Password
-        );
+    private void ConfirmPasswordBox_PasswordChanged(
+        object sender,
+        RoutedEventArgs e)
+    {
+        if (sender is PasswordBox passwordBox)
+        {
+            _viewModel.ConfirmPassword = passwordBox.Password;
+        }
+    }
 
+    private void OnRegistrationCompleted(
+        string message,
+        bool success)
+    {
         MessageBox.Show(
-            result.Message,
-            result.Success ? "Успешно" : "Ошибка",
+            message,
+            success ? "Успешно" : "Ошибка",
             MessageBoxButton.OK,
-            result.Success ? MessageBoxImage.Information : MessageBoxImage.Warning
+            success ? MessageBoxImage.Information : MessageBoxImage.Warning
         );
 
-        if (result.Success)
+        if (success)
+        {
             Close();
+        }
     }
 }

@@ -1,4 +1,7 @@
-﻿using System;
+﻿using SportChallenges.Models;
+using SportChallenges.Services;
+using SportChallenges.ViewModels;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -11,45 +14,45 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
-using SportChallenges.Services;
 
 namespace SportChallenges.Views;
 
 public partial class LoginWindow : Window
 {
-    private readonly AuthService _authService = new();
+    private readonly LoginViewModel _viewModel;
 
     public LoginWindow()
     {
         InitializeComponent();
+
+        _viewModel = new LoginViewModel();
+
+        DataContext = _viewModel;
+
+        _viewModel.LoginSucceeded += OnLoginSucceeded;
+        _viewModel.RegisterRequested += OnRegisterRequested;
     }
 
-    private void LoginButton_Click(object sender, RoutedEventArgs e)
+    private void PasswordBox_PasswordChanged(
+        object sender,
+        RoutedEventArgs e)
     {
-        var result = _authService.Login(
-            UsernameBox.Text,
-            PasswordBox.Password
-        );
-
-        if (!result.Success)
+        if (DataContext is LoginViewModel viewModel &&
+            sender is PasswordBox passwordBox)
         {
-            MessageBox.Show(
-                result.Message,
-                "Ошибка входа",
-                MessageBoxButton.OK,
-                MessageBoxImage.Warning
-            );
-
-            return;
+            viewModel.Password = passwordBox.Password;
         }
+    }
 
-        var mainWindow = new MainWindow(result.User!);
+    private void OnLoginSucceeded(User user)
+    {
+        var mainWindow = new MainWindow(user);
         mainWindow.Show();
 
         Close();
     }
 
-    private void RegisterButton_Click(object sender, RoutedEventArgs e)
+    private void OnRegisterRequested()
     {
         var registerWindow = new RegisterWindow();
         registerWindow.ShowDialog();

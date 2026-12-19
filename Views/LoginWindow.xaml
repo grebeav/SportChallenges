@@ -11,7 +11,7 @@
     <Border Background="White"
             CornerRadius="16"
             Margin="20"
-            Padding="25">
+            Padding="15">
 
         <StackPanel VerticalAlignment="Center">
 
@@ -36,35 +36,43 @@
                        Margin="0,0,0,25"/>
 
             <TextBlock Text="Логин"/>
-            <TextBox x:Name="UsernameBox"
+
+            <TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}"
                      Height="38"
                      FontSize="15"
                      Padding="8"
                      Margin="0,5,0,15"/>
 
             <TextBlock Text="Пароль"/>
+
             <PasswordBox x:Name="PasswordBox"
+                         PasswordChanged="PasswordBox_PasswordChanged"
                          Height="38"
                          FontSize="15"
                          Padding="8"
-                         Margin="0,5,0,20"/>
+                         Margin="0,5,0,10"/>
+
+            <TextBlock Text="{Binding ErrorMessage}"
+                       Foreground="Red"
+                       TextWrapping="Wrap"
+                       Margin="0,0,0,10"/>
 
             <Button Content="Войти"
+                    Command="{Binding LoginCommand}"
                     Height="42"
                     Background="#20A77D"
                     Foreground="White"
                     FontSize="15"
                     FontWeight="Bold"
-                    BorderThickness="0"
-                    Click="LoginButton_Click"/>
+                    BorderThickness="0"/>
 
             <Button Content="Создать аккаунт"
+                    Command="{Binding RegisterCommand}"
                     Height="40"
                     Margin="0,10,0,0"
                     Background="Transparent"
                     Foreground="#20A77D"
-                    BorderThickness="0"
-                    Click="RegisterButton_Click"/>
+                    BorderThickness="0"/>
 
         </StackPanel>
     </Border>

@@ -13,87 +13,56 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using Microsoft.EntityFrameworkCore;
 using SportChallenges.Models;
+using SportChallenges.ViewModels;
 
-namespace SportChallenges
+namespace SportChallenges;
+
+public partial class MainWindow : Window
 {
-    public partial class MainWindow : Window
+    private readonly MainViewModel _viewModel;
+
+    public MainWindow(User user)
     {
-        private readonly User _currentUser;
+        InitializeComponent();
 
-        public ObservableCollection<Challenge> Challenges { get; set; }
-            = new();
+        _viewModel = new MainViewModel(user);
 
-        public MainWindow(User user)
-        {
-            InitializeComponent();
+        DataContext = _viewModel;
 
-            _currentUser = user;
+        _viewModel.NotificationRequested += OnNotificationRequested;
+        _viewModel.MyChallengesRequested += OnMyChallengesRequested;
+        _viewModel.StatisticsRequested += OnStatisticsRequested;
 
-            DataContext = this;
+        Title = $"Спортивные челленджи — {user.Username}";
+    }
 
-            LoadChallenges();
+    private void OnNotificationRequested(
+        string message,
+        string title,
+        bool success)
+    {
+        MessageBox.Show(
+            message,
+            title,
+            MessageBoxButton.OK,
+            success
+                ? MessageBoxImage.Information
+                : MessageBoxImage.Warning);
+    }
 
-            Title = $"Спортивные челленджи — {_currentUser.Username}";
-        }
+    private void OnMyChallengesRequested(User user)
+    {
+        var window = new SportChallenges.Views.MyChallengesWindow(user);
 
-        private void LoadChallenges()
-        {
-            using var db = new AppDbContext();
+        window.Owner = this;
+        window.ShowDialog();
+    }
 
-            var challenges = db.Challenges
-                .Include(c => c.Category)
-                .OrderBy(c => c.Title)
-                .ToList();
+    private void OnStatisticsRequested(User user)
+    {
+        var window = new SportChallenges.Views.StatisticsWindow(user);
 
-            Challenges.Clear();
-
-            foreach (var challenge in challenges)
-            {
-                Challenges.Add(challenge);
-            }
-        }
-
-        private void RefreshButton_Click(
-            object sender,
-            RoutedEventArgs e)
-        {
-            LoadChallenges();
-        }
-
-        private void JoinChallenge_Click(
-            object sender,
-            RoutedEventArgs e)
-        {
-            if (sender is not FrameworkElement element ||
-                element.DataContext is not Challenge challenge)
-            {
-                return;
-            }
-
-            using var db = new AppDbContext();
-
-            bool alreadyJoined = db.Participations.Any(p =>
-                p.UserId == _currentUser.Id &&
-                p.ChallengeId == challenge.Id);
-
-            if (alreadyJoined)
-            {
-                MessageBox.Show(
-                    "Вы уже участвуете в этом челлендже.",
-                    "Участие",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Information);
-            }
-
-        }
-        private void MyChallengesButton_Click(
-    object sender,
-    RoutedEventArgs e)
-        {
-            var window = new SportChallenges.Views.MyChallengesWindow(_currentUser);
-
-            window.Owner = this;
-            window.ShowDialog();
-        }
-    } 
+        window.Owner = this;
+        window.ShowDialog();
+    }
 }
